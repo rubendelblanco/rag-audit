@@ -18,7 +18,48 @@ export interface RAGItem {
   contexts: string[];
   answer: string;
   ground_truth: string | null;
+  human_faithfulness: number | null;
   metrics: EvaluationMetrics | null;
+}
+
+export interface ProportionStat {
+  successes: number;
+  trials: number;
+  estimate: number;
+  ci_low: number;
+  ci_high: number;
+}
+
+export interface FaithfulnessEstimate {
+  method: "ppi++" | "judge_only";
+  estimate: number;
+  ci_low: number;
+  ci_high: number;
+  n_labeled: number;
+  n_unlabeled: number;
+  judge_weight: number | null;
+}
+
+export interface MeanStat {
+  estimate: number;
+  ci_low: number;
+  ci_high: number;
+  n: number;
+}
+
+export interface JudgeAudit {
+  hallucination_threshold: number;
+  precision: ProportionStat | null;
+  recall: ProportionStat | null;
+  accuracy: ProportionStat | null;
+  bias: MeanStat | null;
+}
+
+export interface StatisticalReport {
+  confidence: number;
+  faithfulness: FaithfulnessEstimate | null;
+  abstention_rate: ProportionStat | null;
+  judge_audit: JudgeAudit | null;
 }
 
 export interface AuditDataset {
@@ -26,6 +67,7 @@ export interface AuditDataset {
   avg_faithfulness: number;
   avg_relevance: number;
   items: RAGItem[];
+  statistics: StatisticalReport | null;
 }
 
 export async function fetchReport(): Promise<AuditDataset> {
