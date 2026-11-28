@@ -13,6 +13,7 @@ from rich.progress import Progress, SpinnerColumn, TextColumn
 from rag_audit.evaluators import Evaluator, get_evaluator
 from rag_audit.models import AuditDataset, RAGItem
 from rag_audit.server import app as fastapi_app, set_dataset
+from rag_audit.stats.report import build_report
 
 # Some Windows terminals default to a legacy codepage (e.g. cp1252) that
 # can't encode the checkmarks/arrows we print below; force UTF-8 so output
@@ -27,7 +28,9 @@ app = typer.Typer(
 )
 
 
-def compute_metrics(items: list[RAGItem], evaluator: Evaluator) -> AuditDataset:
+def compute_metrics(
+    items: list[RAGItem], evaluator: Evaluator, confidence: float = 0.95
+) -> AuditDataset:
     """Evaluate each item with the given evaluator and aggregate dataset metrics."""
     processed = []
     faith_accum = 0.0
@@ -46,6 +49,7 @@ def compute_metrics(items: list[RAGItem], evaluator: Evaluator) -> AuditDataset:
         avg_faithfulness=round(faith_accum / total, 2) if total else 0.0,
         avg_relevance=round(rel_accum / total, 2) if total else 0.0,
         items=processed,
+        statistics=build_report(processed, confidence),
     )
 
 
@@ -66,7 +70,10 @@ def view(
         "ollama/llama3.2",
         "--model",
         "-m",
-        help="Evaluator model (e.g. ollama/llama3.2 or gpt-4o-mini)",
+        help="Evaluator model as provider/model (e.g. ollama/llama3.2)",
+    ),
+    confidence: float = typer.Option(
+        0.95, "--confidence", "-c", min=0.5, max=0.999, help="Confidence level for intervals"
     ),
     no_browser: bool = typer.Option(
         False, "--no-browser", help="Don't open the browser automatically"
@@ -98,7 +105,7 @@ def view(
         progress.add_task(
             description=f"Evaluating with [bold]{model}[/bold]...", total=None
         )
-        dataset = compute_metrics(items, evaluator)
+        dataset = compute_metrics(items, evaluator, confidence)
 
     set_dataset(dataset)
 

@@ -26,3 +26,8 @@ packages = ["src/rag_audit"]
 # Force hatchling to package the compiled static frontend
 [tool.hatch.build.targets.wheel.force-include]
 "src/rag_audit/web/dist" = "rag_audit/web/dist"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
