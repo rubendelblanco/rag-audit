@@ -146,14 +146,14 @@ $\mathbb{E}[\hat\theta_\lambda] = \mathbb{E}[Y] - \lambda\mathbb{E}[f] + \lambda
 whatever the judge does. Since the two samples are independent,
 
 ```math
-\operatorname{Var}(\hat\theta_\lambda) \;=\; \frac{\operatorname{Var}(Y - \lambda f)}{n} \;+\; \lambda^2\,\frac{\operatorname{Var}(f)}{N}.
+\mathrm{Var}(\hat\theta_\lambda) \;=\; \frac{\mathrm{Var}(Y - \lambda f)}{n} \;+\; \lambda^2\,\frac{\mathrm{Var}(f)}{N}.
 ```
 
 Setting the derivative with respect to $\lambda$ to zero gives the
 variance-minimising weight (PPI++):
 
 ```math
-\lambda^\star \;=\; \frac{\operatorname{Cov}(Y, f)}{\left(1 + \frac{n}{N}\right)\operatorname{Var}(f)}.
+\lambda^\star \;=\; \frac{\mathrm{Cov}(Y, f)}{\left(1 + \frac{n}{N}\right)\mathrm{Var}(f)}.
 ```
 
 * $\lambda = 0$ is the human-only estimator, and $\lambda = 1$ is the original PPI.
@@ -166,13 +166,13 @@ variance-minimising weight (PPI++):
 The reported interval is the CLT interval with plug-in variances,
 
 ```math
-\hat\theta_{\hat\lambda} \;\pm\; z_{1-\alpha/2}\sqrt{\frac{\widehat{\operatorname{Var}}(Y - \hat\lambda f)}{n} + \hat\lambda^2\frac{\widehat{\operatorname{Var}}(\tilde f)}{N}},
+\hat\theta_{\hat\lambda} \;\pm\; z_{1-\alpha/2}\sqrt{\frac{\widehat{\mathrm{Var}}(Y - \hat\lambda f)}{n} + \hat\lambda^2\frac{\widehat{\mathrm{Var}}(\tilde f)}{N}},
 ```
 
 clipped to $[0, 1]$. Clipping cannot reduce coverage, since $\theta \in [0,1]$.
 
 Compared with human-only, the gain is
-$\operatorname{Var}(\hat\theta_{\lambda^\star}) / \operatorname{Var}(\bar Y) \approx 1 - \rho^2$
+$\mathrm{Var}(\hat\theta_{\lambda^\star}) / \mathrm{Var}(\bar Y) \approx 1 - \rho^2$
 when $N \gg n$, where $\rho$ is the human–judge correlation. A judge with
 $\rho = 0.7$ is worth roughly doubling the number of human labels.
 
@@ -197,7 +197,7 @@ regime the normal (Wald) interval badly under-covers, so rag-audit uses the
 
 ```math
 p_L:\; \Pr_{p_L}(X \ge k) = \tfrac{\alpha}{2}, \qquad
-p_U:\; \Pr_{p_U}(X \le k) = \tfrac{\alpha}{2}, \qquad X \sim \operatorname{Bin}(n, p).
+p_U:\; \Pr_{p_U}(X \le k) = \tfrac{\alpha}{2}, \qquad X \sim \mathrm{Bin}(n, p).
 ```
 
 Its coverage is $\ge 1-\alpha$ for every $p$ and every $n$, so it is
